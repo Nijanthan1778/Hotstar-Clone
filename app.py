@@ -25,9 +25,9 @@ main_language="ta"
 movies_dict={}
 tvshows_dict={}
 
-# uri = "mongodb+srv://nijanthanvp:1778n2001@cluster0.m1v7uio.mongodb.net/?retryWrites=true&w=majority"
-# client = MongoClient(uri, server_api=ServerApi('1'))
-client=pymongo.MongoClient("mongodb://localhost:27017")
+uri = "mongodb+srv://nijanthanvp:1778n2001@cluster0.m1v7uio.mongodb.net/?retryWrites=true&w=majority"
+client = MongoClient(uri, server_api=ServerApi('1'))
+# client=pymongo.MongoClient("mongodb://localhost:27017")
 db=client["hotstar_clone"]
 
 
