@@ -95,7 +95,7 @@ nav {
   padding: 6px 20px;
   position: fixed;
   left: 50%;
-  transform: translate(-50%, -71px);
+  transform: translate(-50%, 32px);
   z-index: 100;
   width: 1000px;
   height: 60px;
