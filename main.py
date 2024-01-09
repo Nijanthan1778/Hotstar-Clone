@@ -591,7 +591,7 @@ def user_watchlist():
 
  
 
-if "__main__"==__name__:
-    app.run(debug=True)
+# if "__main__"==__name__:
+#     app.run(debug=True)
       
 
