@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotstar Clone</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="/static/images/fav-icon.webp"
+      sizes="16x16"
+    />
+    <link rel="stylesheet" href="/static/css/home.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700;900&family=Rubik:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <style>
+      .swiper {
+        width: 100%;
+        height: 100%;
+        overflow-x: clip;
+        overflow-y: visible;
+      }
+
+      .swiper-slide {
+        text-align: center;
+        font-size: 18px;
+        /* background: #fff; */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .swiper-buttons {
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <nav class="nav">
+        <a class="logo">
+          <img
+            class="logo-icon"
+            src="https://img.hotstar.com/image/upload/v1656431456/web-images/logo-d-plus.svg"
+            alt=""
+          />
+        </a>
+        <div class="right-nav">
+          <a href="{{url_for('home')}}" class="home">
+            <svg
+              class="home-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              height="1em"
+              viewBox="0 0 576 512"
+            >
+              <path
+                d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"
+              />
+            </svg>
+            <p class="nav-text">Home</p>
+          </a>
+          <a class="home search-bar">
+            <svg
+              class="search-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              height="1em"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"
+              />
+            </svg>
+            <p class="nav-text">Search</p>
+          </a>
+          <a href="{{url_for('movies')}}" class="movies">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="1em"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M448 32H361.9l-1 1-127 127h92.1l1-1L453.8 32.3c-1.9-.2-3.8-.3-5.8-.3zm64 128V96c0-15.1-5.3-29.1-14-40l-104 104H512zM294.1 32H201.9l-1 1L73.9 160h92.1l1-1 127-127zM64 32C28.7 32 0 60.7 0 96v64H6.1l1-1 127-127H64zM512 192H0V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V192z"
+              />
+            </svg>
+
+            <p class="nav-text">Movies</p>
+          </a>
+          <a href="{{url_for('tvshows')}}" class="tvshows">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="1em"
+              viewBox="0 0 640 512"
+            >
+              <path
+                d="M64 64V352H576V64H64zM0 64C0 28.7 28.7 0 64 0H576c35.3 0 64 28.7 64 64V352c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V64zM128 448H512c17.7 0 32 14.3 32 32s-14.3 32-32 32H128c-17.7 0-32-14.3-32-32s14.3-32 32-32z"
+              />
+            </svg>
+            <p class="nav-text">TV Shows</p>
+          </a>
+          <div class="hover-div">
+            <a href="{{url_for('login')}}" class="account">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="1em"
+                viewBox="0 0 448 512"
+              >
+                <path
+                  d="M224 256A128 128 0 1 0 224 0a128 128 0 1 0 0 256zm-45.7 48C79.8 304 0 383.8 0 482.3C0 498.7 13.3 512 29.7 512H418.3c16.4 0 29.7-13.3 29.7-29.7C448 383.8 368.2 304 269.7 304H178.3z"
+                />
+              </svg>
+              {%if username%}
+              <div>
+                <p class="username nav-text">{{username}}</p>
+                <div class="hover-account">
+                  <a class="a" href="{{url_for('login')}}"
+                    ><img src="/static/images/account.png" alt="" />
+                    <p>Use another account</p>
+                  </a>
+                  <a class="a" href="{{url_for('user_watchlist')}}"
+                    ><img src="/static/images/watchlist.png" alt="" />
+                    <p>My watchlist</p></a
+                  >
+                  <a class="a" href="{{url_for('logout')}}">
+                    <img src="/static/images/logout.png" alt="" />
+                    <p>Logout</p></a
+                  >
+                </div>
+              </div>
+              {%else%}
+              <p class="nav-text">My Account</p>
+              {%endif%}
+            </a>
+          </div>
+        </div>
+      </nav>
+      {%with messages=get_flashed_messages(with_categories=true)%} {%if
+      messages%} {%for category, message in messages%}
+      <p class="message message-{{category}} fade-in">{{message}}</p>
+      {%endfor%} {%endif%} {%endwith%}
+
+      <div class="search-container">
+        <div class="search">
+          <svg
+            class="search-icon serach-icon2"
+            xmlns="http://www.w3.org/2000/svg"
+            height="1em"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"
+            />
+          </svg>
+          <form action="{{url_for('search')}}" method="post">
+            <input type="text" name="name" placeholder="search movies" />
+          </form>
+          <p class="search-close">&#10005;</p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div data-id="1" class="video">
+          <video allowfullscreen autoplay muted loop id="myVideo">
+            <source src="/static/videos/interstellar.mp4" type="video/mp4" />
+          </video>
+          <div class="info">
+            <h1>Interstellar</h1>
+            <p class="release-year">2006</p>
+            &bull;
+            <p class="duration">2h 57m</p>
+            &bull;
+            <p class="language">English</p>
+            &bull;
+            <p class="certificate">U/A</p>
+            <p class="description">
+              An epic that details the checkered rise and fall of French Emperor
+              Napoleon Bonaparte and his relentless journey to power through the
+              prism of his addictive, volatile relationship with his wife,
+              Josephine
+            </p>
+            <a
+              href="{{url_for('home2',category='movies',id='157336')}}"
+              class="watch-now"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="1em"
+                viewBox="0 0 384 512"
+              >
+                <path
+                  d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
+                />
+              </svg>
+              <p>Watch Now</p></a
+            >
+          </div>
+        </div>
+        <div data-id="2" class="video">
+          <video allowfullscreen autoplay muted loop id="myVideo">
+            <source src="/static/videos/animal.mp4" type="video/mp4" />
+          </video>
+          <div class="info">
+            <h1>Animal</h1>
+            <p class="release-year">2023</p>
+            &bull;
+            <p class="duration">3h 32m</p>
+            &bull;
+            <p class="language">Hindi</p>
+            &bull;
+            <p class="certificate">U/A</p>
+            <p class="description">
+              A son undergoes a remarkable transformation as the bond with his
+              father begins to fracture, and he becomes consumed by a quest for
+              vengeance. Animal had the chance to claw out a fresh,
+              psychology-driven path for Hindi action movies, but its director
+              appears more tempted by franchise potential than telling a
+              controlled, coherent story
+            </p>
+            <a
+              href="{{url_for('home2',category='movies',id='781732')}}"
+              class="watch-now"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="1em"
+                viewBox="0 0 384 512"
+              >
+                <path
+                  d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
+                />
+              </svg>
+              <p>Watch Now</p></a
+            >
+          </div>
+        </div>
+        <div data-id="3" class="video">
+          <video allowfullscreen autoplay muted loop id="myVideo">
+            <source src="/static/videos/aquaman.mp4" type="video/mp4" />
+          </video>
+          <div class="info">
+            <h1>Aquaman</h1>
+            <p class="release-year">2018</p>
+            &bull;
+            <p class="duration">2h 22m</p>
+            &bull;
+            <p class="language">English</p>
+            &bull;
+            <p class="certificate">U/A</p>
+            <p class="description">
+              Once home to the most advanced civilization on Earth, the city of
+              Atlantis is now an underwater kingdom ruled by the power-hungry
+              King Orm. With a vast army at his disposal, Orm plans to conquer
+              the remaining oceanic people -- and then the surface world.
+              Standing in his way is Aquaman, Orm's half-human, half-Atlantean
+              brother and true heir to the throne. With help from royal
+              counselor Vulko, Aquaman must retrieve the legendary Trident of
+              Atlan and embrace his destiny as protector of the deep
+            </p>
+            <a
+              href="{{url_for('home2',category='movies',id='297802')}}"
+              class="watch-now"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="1em"
+                viewBox="0 0 384 512"
+              >
+                <path
+                  d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
+                />
+              </svg>
+              <p>Watch Now</p></a
+            >
+          </div>
+        </div>
+        <div data-id="4" class="video">
+          <video allowfullscreen autoplay muted loop id="myVideo">
+            <source src="/static/videos/dunki.mp4" type="video/mp4" />
+          </video>
+          <div class="info">
+            <h1>Dunki</h1>
+            <p class="release-year">2023</p>
+            &bull;
+            <p class="duration">2h 22m</p>
+            &bull;
+            <p class="language">Hindi</p>
+            &bull;
+            <p class="certificate">U</p>
+            <p class="description">
+              A group of friends use a backdoor process to move to another
+              country, then struggle to return home. Dunki is a 2023 Indian
+              Hindi-language comedy drama film based on "donkey flight", an
+              illegal immigration technique.
+            </p>
+            <a
+              href="{{url_for('home2',category='movies',id='960876')}}"
+              class="watch-now"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="1em"
+                viewBox="0 0 384 512"
+              >
+                <path
+                  d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
+                />
+              </svg>
+              <p>Watch Now</p></a
+            >
+          </div>
+        </div>
+        <div data-id="5" class="video">
+          <video allowfullscreen autoplay muted loop id="myVideo">
+            <source src="/static/videos/avatar.mp4" type="video/mp4" />
+          </video>
+          <div class="info">
+            <h1>Avatar</h1>
+            <p class="release-year">2010</p>
+            &bull;
+            <p class="duration">2h 55m</p>
+            &bull;
+            <p class="language">English</p>
+            &bull;
+            <p class="certificate">U/A</p>
+            <p class="description">
+              On the lush alien world of Pandora live the Na'vi, beings who
+              appear primitive but are highly evolved. Because the planet's
+              environment is poisonous, human/Na'vi hybrids, called Avatars,
+              must link to human minds to allow for free movement on Pandora.
+              Jake Sully (Sam Worthington), a paralyzed former Marine, becomes
+              mobile again through one such Avatar and falls in love with a
+              Na'vi woman (Zoe Saldana). As a bond with her grows, he is drawn
+              into a battle for the survival of her world
+            </p>
+            <a
+              href="{{url_for('home2',category='movies',id='19995')}}"
+              class="watch-now"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="1em"
+                viewBox="0 0 384 512"
+              >
+                <path
+                  d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
+                />
+              </svg>
+              <p>Watch Now</p></a
+            >
+          </div>
+        </div>
+
+        <div class="video-poster">
+          <img
+            class="video-poster-img"
+            data-id="1"
+            src="/static/images/interstellar-poster.jpg"
+            alt=""
+          />
+          <img
+            class="video-poster-img"
+            data-id="2"
+            src="/static/images/animal-poster.jpg"
+            alt=""
+          />
+          <img
+            class="video-poster-img"
+            data-id="3"
+            src="/static/images/aquaman-poster.jpg"
+            alt=""
+          />
+          <img
+            class="video-poster-img"
+            data-id="4"
+            src="/static/images/dunki-poster.jpg"
+            alt=""
+          />
+          <img
+            class="video-poster-img"
+            data-id="5"
+            src="/static/images/avatar-poster.jpeg"
+            alt=""
+          />
+        </div>
+
+        <div class="latest-movies content">
+          <p>Latest Releases</p>
+          <a
+            class="viewall"
+            href="{{url_for('viewall',category='latest_movies')}}"
+            >View all</a
+          >
+          <div data-id="1" class="item">
+            <div class="swiper">
+              <div class="swiper-wrapper">
+                {%if latest%} {%for i in latest%}
+                <div class="swiper-slide">
+                  <div class="poster-container">
+                    <a
+                      data-id="{{loop.index}}"
+                      href="{{url_for('home2',category=i.id,id=i.id)}}"
+                    >
+                      {%if i.poster_path%}
+                      <img
+                        src="https://image.tmdb.org/t/p/original{{i.poster_path}}"
+                        alt=""
+                      />
+                      {%else%}
+                      <img src="/static/images/poster-not-found.png" alt="" />
+                      {%endif%}
+                      <div
+                        class="hover-content hove-latest hover-content-{{loop.index}}"
+                        data-id="{{loop.index}}"
+                      >
+                        {%if i.backdrop_path%}
+                        <img
+                          src="https://image.tmdb.org/t/p/original{{i.backdrop_path}}"
+                          alt=""
+                        />
+                        {%else%}{%if i.poster_path%}
+                        <img
+                          src="https://image.tmdb.org/t/p/original{{i.poster_path}}"
+                          alt=""
+                        />
+                        {%else%}
+                        <img
+                          src="/static/images/poster-not-found2.webp"
+                          alt=""
+                        />
+                        {%endif%} {%endif%}
+                        <div class="hover-button">
+                          <a
+                            class="hover-watch-now"
+                            href="{{url_for('home2',category=i.id,id=i.id)}}"
+                            ><svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              height="1em"
+                              viewBox="0 0 384 512"
+                            >
+                              <path
+                                d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
+                              />
+                            </svg>
+                            <p>Watch Now</p></a
+                          >
+                          {%if username%}
+                          <a
+                            data-movieid="{{i.id}}"
+                            data-moviecategory="movie"
+                            data-id="{{loop.index}}"
+                            class="hover-watchlist"
+                            style="font-size: 20px"
+                            >{%if i.id in
+                            movielist%}&#10004;{%else%}+{%endif%}</a
+                          >
+                          {%else%}
+                          <a
+                            href="{{url_for('login')}}"
+                            class="hover-watchlist"
+                            style="font-size: 20px"
+                            >+</a
+                          >
+                          {%endif%}
+                        </div>
+                        <div class="hover-info">
+                          <p class="hover-release-year">{{i.release_date}}</p>
+                          &bull;
+                          <p class="duration">2h 57m</p>
+                          &bull;
+                          <p class="language">{{i.original_language}}</p>
+                          &bull;
+                          <p class="certificate">U</p>
+                          {%if i.overview==""%}
+                          <p class="hover-description">
+                            An epic that details the checkered rise and fall of
+                            French Emperor Napoleon Bonaparte and his relentless
+                            journey to power through the prism of his addictive,
+                            volatile relationship with his wife, Josephine
+                          </p>
+                          {%else%}
+                          <p class="hover-description">{{i.overview[:250]}}</p>
+                          {%endif%}
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                {%endfor%} {%else%}
+                <h2>Something went wrong</h2>
+                {%endif%}
+              </div>
+              <div data-id="1" class="swiper-buttons">
+                <div data-id="1" class="swiper-button-next"></div>
+                <div data-id="1" class="swiper-button-prev"></div>
+              </div>
+            </div>
+            <!-- <div class="hover-item-left"></div> -->
+          </div>
+        </div>
+        <div class="popular-movies content">
+          <p>Popular Movies</p>
+          <a
+            class="viewall"
+            href="{{url_for('viewall',category='popular_movies')}}"
+            >View all</a
+          >
+          <div data-id="2" class="item">
+            <div class="swiper">
+              <div class="swiper-wrapper">
+                {%if popular%} {%for i in popular%}
+                <div class="swiper-slide">
+                  <div class="poster-container">
+                    <a
+                      data-id="{{loop.index}}"
+                      class="popular-poster"
+                      href="{{url_for('home2',category=i.id,id=i.id)}}"
+                    >
+                      {%if i.poster_path%}
+                      <img
+                        src="https://image.tmdb.org/t/p/original{{i.poster_path}}"
+                        alt=""
+                      />
+                      {%else%}
+                      <img src="/static/images/poster-not-found.png" alt="" />
+                      {%endif%}
+                      <div
+                        class="hover-content hover-popular hover-content-{{loop.index}}"
+                        data-id="{{loop.index}}"
+                      >
+                        {%if i.backdrop_path%}
+                        <img
+                          src="https://image.tmdb.org/t/p/original{{i.backdrop_path}}"
+                          alt=""
+                        />
+                        {%else%}{%if i.poster_path%}
+                        <img
+                          src="https://image.tmdb.org/t/p/original{{i.poster_path}}"
+                          alt=""
+                        />
+                        {%else%}
+                        <img
+                          src="/static/images/poster-not-found2.webp"
+                          alt=""
+                        />
+                        {%endif%} {%endif%}
+                        <div class="hover-button">
+                          <a
+                            class="hover-watch-now"
+                            href="{{url_for('home2',category=i.id,id=i.id)}}"
+                            ><svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              height="1em"
+                              viewBox="0 0 384 512"
+                            >
+                              <path
+                                d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
+                              />
+                            </svg>
+                            <p>Watch Now</p></a
+                          >
+                          {%if username%}
+                          <a
+                            data-movieid="{{i.id}}"
+                            data-moviecategory="movie"
+                            data-id="{{loop.index}}"
+                            class="hover-watchlist"
+                            style="font-size: 20px"
+                            >{%if i.id in
+                            movielist%}&#10004;{%else%}+{%endif%}</a
+                          >
+                          {%else%}
+                          <a
+                            href="{{url_for('login')}}"
+                            class="hover-watchlist"
+                            style="font-size: 20px"
+                            >+</a
+                          >
+                          {%endif%}
+                        </div>
+                        <div class="hover-info">
+                          <p class="hover-release-year">{{i.release_date}}</p>
+                          &bull;
+                          <p class="duration">2h 57m</p>
+                          &bull;
+                          <p class="language">{{i.original_language}}</p>
+                          &bull;
+                          <p class="certificate">U</p>
+                          {%if i.overview==""%}
+                          <p class="hover-description">
+                            An epic that details the checkered rise and fall of
+                            French Emperor Napoleon Bonaparte and his relentless
+                            journey to power through the prism of his addictive,
+                            volatile relationship with his wife, Josephine
+                          </p>
+                          {%else%}
+                          <p class="hover-description">{{i.overview[:250]}}</p>
+                          {%endif%}
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                {%endfor%} {%else%}
+                <h2>Something went wrong</h2>
+                {%endif%}
+              </div>
+              <div data-id="2" class="swiper-buttons">
+                <div data-id="1" class="swiper-button-next"></div>
+                <div data-id="1" class="swiper-button-prev"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="popular-shows content">
+          <p>Popular Shows</p>
+          <a
+            class="viewall"
+            href="{{url_for('viewall',category='popular_tvshows')}}"
+            >View all</a
+          >
+
+          <div data-id="3" class="item">
+            <div class="swiper">
+              <div class="swiper-wrapper">
+                {%if popular_tvshows%} {%for i in popular_tvshows%}
+                <div class="swiper-slide">
+                  <div class="poster-container">
+                    <a
+                      data-id="{{loop.index}}"
+                      class="popular-shows-poster"
+                      href="{{url_for('home2',category='popular_tvshows',id=i.id)}}"
+                    >
+                      {%if i.poster_path%}
+                      <img
+                        class="latest-release-poster"
+                        src="https://image.tmdb.org/t/p/original{{i.poster_path}}"
+                        alt=""
+                      />
+                      {%else%}
+                      <img
+                        class="latest-release-poster"
+                        src="/static/images/poster-not-found.png"
+                        alt=""
+                      />
+                      {%endif%}
+                      <div
+                        class="hover-content hover-popular-shows hover-content-{{loop.index}}"
+                        data-id="{{loop.index}}"
+                      >
+                        {%if i.backdrop_path%}
+                        <img
+                          src="https://image.tmdb.org/t/p/original{{i.backdrop_path}}"
+                          alt=""
+                        />
+                        {%else%}{%if i.poster_path%}
+                        <img
+                          src="https://image.tmdb.org/t/p/original{{i.poster_path}}"
+                          alt=""
+                        />
+                        {%else%}
+                        <img
+                          src="/static/images/poster-not-found2.webp"
+                          alt=""
+                        />
+                        {%endif%} {%endif%}
+                        <div class="hover-button">
+                          <a
+                            class="hover-watch-now"
+                            href="{{url_for('home2',category='popular_tvshows',id=i.id)}}"
+                            ><svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              height="1em"
+                              viewBox="0 0 384 512"
+                            >
+                              <path
+                                d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
+                              />
+                            </svg>
+                            <p>Watch Now</p></a
+                          >
+                          {%if username%}
+                          <a
+                            data-movieid="{{i.id}}"
+                            data-moviecategory="tvshow"
+                            data-id="{{loop.index}}"
+                            class="hover-watchlist"
+                            style="font-size: 20px"
+                            >{%if i.id in
+                            tvshowlist%}&#10004;{%else%}+{%endif%}</a
+                          >
+                          {%else%}
+                          <a
+                            href="{{url_for('login')}}"
+                            class="hover-watchlist"
+                            style="font-size: 20px"
+                            >+</a
+                          >
+                          {%endif%}
+                        </div>
+                        <div class="hover-info">
+                          <p class="hover-release-year">{{i.release_date}}</p>
+                          &bull;
+                          <p class="duration">2h 57m</p>
+                          &bull;
+                          <p class="language">{{i.original_language}}</p>
+                          &bull;
+                          <p class="certificate">U</p>
+                          {%if i.overview==""%}
+                          <p class="hover-description">
+                            An epic that details the checkered rise and fall of
+                            French Emperor Napoleon Bonaparte and his relentless
+                            journey to power through the prism of his addictive,
+                            volatile relationship with his wife, Josephine
+                          </p>
+                          {%else%}
+                          <p class="hover-description">{{i.overview[:250]}}</p>
+                          {%endif%}
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                {%endfor%} {%else%}
+                <h2>Something went wrong</h2>
+                {%endif%}
+              </div>
+              <div data-id="3" class="swiper-buttons">
+                <div data-id="1" class="swiper-button-next"></div>
+                <div data-id="1" class="swiper-button-prev"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="comming-soon content">
+          <a
+            class="viewall"
+            href="{{url_for('viewall',category='upcoming_movies')}}"
+            >View all</a
+          >
+          <p>Comming Soon</p>
+          <div data-id="4" class="item">
+            <div class="swiper">
+              <div class="swiper-wrapper">
+                {%if upcoming_movies%} {%for i in upcoming_movies%}
+                <div class="swiper-slide">
+                  <div class="poster-container">
+                    <a
+                      data-id="{{loop.index}}"
+                      class="upcoming-poster"
+                      href="{{url_for('home2',category=i.id,id=i.id)}}"
+                    >
+                      {%if i.poster_path%}
+                      <img
+                        src="https://image.tmdb.org/t/p/original{{i.poster_path}}"
+                        alt=""
+                      />
+                      {%else%}
+                      <img src="/static/images/poster-not-found.png" alt="" />
+                      {%endif%}
+                      <div
+                        class="hover-content hover-upcoming hover-content-{{loop.index}}"
+                        data-id="{{loop.index}}"
+                      >
+                        {%if i.backdrop_path%}
+                        <img
+                          src="https://image.tmdb.org/t/p/original{{i.backdrop_path}}"
+                          alt=""
+                        />
+                        {%else%}{%if i.poster_path%}
+                        <img
+                          src="https://image.tmdb.org/t/p/original{{i.poster_path}}"
+                          alt=""
+                        />
+                        {%else%}
+                        <img
+                          src="/static/images/poster-not-found2.webp"
+                          alt=""
+                        />
+                        {%endif%} {%endif%}
+                        <div class="hover-button">
+                          <a
+                            class="hover-watch-now"
+                            href="{{url_for('home2',category=i.id,id=i.id)}}"
+                            ><svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              height="1em"
+                              viewBox="0 0 384 512"
+                            >
+                              <path
+                                d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
+                              />
+                            </svg>
+                            <p>Watch Now</p></a
+                          >
+                          {%if username%}
+                          <a
+                            data-movieid="{{i.id}}"
+                            data-moviecategory="movie"
+                            data-id="{{loop.index}}"
+                            class="hover-watchlist"
+                            style="font-size: 20px"
+                            >{%if i.id in
+                            movielist%}&#10004;{%else%}+{%endif%}</a
+                          >
+                          {%else%}
+                          <a
+                            href="{{url_for('login')}}"
+                            class="hover-watchlist"
+                            style="font-size: 20px"
+                            >+</a
+                          >
+                          {%endif%}
+                        </div>
+                        <div class="hover-info">
+                          <p class="hover-release-year">{{i.release_date}}</p>
+                          &bull;
+                          <p class="duration">2h 57m</p>
+                          &bull;
+                          <p class="language">{{i.original_language}}</p>
+                          &bull;
+                          <p class="certificate">U</p>
+                          {%if i.overview==""%}
+                          <p class="hover-description">
+                            An epic that details the checkered rise and fall of
+                            French Emperor Napoleon Bonaparte and his relentless
+                            journey to power through the prism of his addictive,
+                            volatile relationship with his wife, Josephine
+                          </p>
+                          {%else%}
+                          <p class="hover-description">{{i.overview[:250]}}</p>
+                          {%endif%}
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                {%endfor%} {%else%}
+                <h2>Something went wrong</h2>
+                {%endif%}
+              </div>
+              <div data-id="4" class="swiper-buttons">
+                <div data-id="1" class="swiper-button-next"></div>
+                <div data-id="1" class="swiper-button-prev"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="best-for-kids content">
+          <p>Best for Kids</p>
+          <a
+            class="viewall"
+            href="{{url_for('viewall',category='cartoon_movies')}}"
+            >View all</a
+          >
+
+          <div data-id="5" class="item">
+            <div class="swiper">
+              <div class="swiper-wrapper">
+                {%if cartoons%} {%for i in cartoons%}
+                <div class="swiper-slide">
+                  <div class="poster-container">
+                    <a
+                      data-id="{{loop.index}}"
+                      class="cartoon-poster"
+                      href="{{url_for('home2',category=i.id,id=i.id)}}"
+                    >
+                      {%if i.poster_path%}
+                      <img
+                        src="https://image.tmdb.org/t/p/original{{i.poster_path}}"
+                        alt=""
+                      />
+                      {%else%}
+                      <img src="/static/images/poster-not-found.png" alt="" />
+                      {%endif%}
+                      <div
+                        class="hover-content hover-cartoon hover-content-{{loop.index}}"
+                        data-id="{{loop.index}}"
+                      >
+                        {%if i.backdrop_path%}
+                        <img
+                          src="https://image.tmdb.org/t/p/original{{i.backdrop_path}}"
+                          alt=""
+                        />
+                        {%else%}{%if i.poster_path%}
+                        <img
+                          src="https://image.tmdb.org/t/p/original{{i.poster_path}}"
+                          alt=""
+                        />
+                        {%else%}
+                        <img
+                          src="/static/images/poster-not-found2.webp"
+                          alt=""
+                        />
+                        {%endif%} {%endif%}
+                        <div class="hover-button">
+                          <a
+                            class="hover-watch-now"
+                            href="{{url_for('home2',category=i.id,id=i.id)}}"
+                            ><svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              height="1em"
+                              viewBox="0 0 384 512"
+                            >
+                              <path
+                                d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"
+                              />
+                            </svg>
+                            <p>Watch Now</p></a
+                          >
+
+                          {%if username%}
+                          <a
+                            data-movieid="{{i.id}}"
+                            data-moviecategory="movie"
+                            data-id="{{loop.index}}"
+                            class="hover-watchlist"
+                            style="font-size: 20px"
+                            >{%if i.id in
+                            movielist%}&#10004;{%else%}+{%endif%}</a
+                          >
+                          {%else%}
+                          <a
+                            href="{{url_for('login')}}"
+                            class="hover-watchlist"
+                            style="font-size: 20px"
+                            >+</a
+                          >
+                          {%endif%}
+                        </div>
+                        <div class="hover-info">
+                          <p class="hover-release-year">{{i.release_date}}</p>
+                          &bull;
+                          <p class="duration">2h 57m</p>
+                          &bull;
+                          <p class="language">{{i.original_language}}</p>
+                          &bull;
+                          <p class="certificate">U</p>
+                          {%if i.overview==""%}
+                          <p class="hover-description">
+                            An epic that details the checkered rise and fall of
+                            French Emperor Napoleon Bonaparte and his relentless
+                            journey to power through the prism of his addictive,
+                            volatile relationship with his wife, Josephine
+                          </p>
+                          {%else%}
+                          <p class="hover-description">{{i.overview[:250]}}</p>
+                          {%endif%}
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                {%endfor%} {%else%}
+                <h2>Something went wrong</h2>
+                {%endif%}
+              </div>
+              <div data-id="5" class="swiper-buttons">
+                <div data-id="1" class="swiper-button-next"></div>
+                <div data-id="1" class="swiper-button-prev"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer>
+          <div>
+            <h5>Company</h5>
+            <p>About Us</p>
+            <p class="careers">Careers</p>
+            <p>&copy; 2023 STAR. All Rights Reserved.</p>
+            <p>Terms of Use Privacy Policy FAQ</p>
+          </div>
+          <div>
+            <h5>View Website in</h5>
+            <p>&#x2611; English</p>
+          </div>
+          <div>
+            <h5>Need Help?</h5>
+            <p>Visit Help Center</p>
+            <p>Share Facebook</p>
+          </div>
+          <div>
+            <h5>Connect with Us</h5>
+            <div class="flex-svg">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="16"
+                width="14"
+                viewBox="0 0 448 512"
+              >
+                <path
+                  d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64h98.2V334.2H109.4V256h52.8V222.3c0-87.1 39.4-127.5 125-127.5c16.2 0 44.2 3.2 55.7 6.4V172c-6-.6-16.5-1-29.6-1c-42 0-58.2 15.9-58.2 57.2V256h83.6l-14.4 78.2H255V480H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64z"
+                />
+              </svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="16"
+                width="14"
+                viewBox="0 0 448 512"
+              >
+                <path
+                  d="M64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm297.1 84L257.3 234.6 379.4 396H283.8L209 298.1 123.3 396H75.8l111-126.9L69.7 116h98l67.7 89.5L313.6 116h47.5zM323.3 367.6L153.4 142.9H125.1L296.9 367.6h26.3z"
+                />
+              </svg>
+            </div>
+            <img
+              src="/static/images/google-playstore.webp"
+              alt="google-playstore-icon"
+            />
+            <img
+              src="/static/images/ios-appstore.webp"
+              alt="ios-appstore-icon"
+            />
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+  <script>
+    const hoverContent = document.querySelectorAll(".hover-content");
+    const hoverWatchlist = document.querySelectorAll(".hover-watchlist");
+    const message = document.querySelector(".message");
+    const item = document.querySelectorAll(".item");
+    const swiperButtons = document.querySelectorAll(".swiper-buttons");
+    const nav = document.querySelector(".nav");
+    const navText = document.querySelectorAll(".nav-text");
+    const searchBar = document.querySelector(".search-bar");
+    const searchContainer = document.querySelector(".search-container");
+    const searchClose = document.querySelector(".search-close");
+    const container = document.querySelector(".container");
+    const video = document.querySelectorAll(".video");
+    const videoPosterImg = document.querySelectorAll(".video-poster-img");
+
+    hoverWatchlist.forEach((el) => {
+      el.addEventListener("click", function (e) {
+        const hovereElement = e.target.closest(".hover-content");
+        const cstyle = window.getComputedStyle(hovereElement);
+        const styleValue = cstyle.getPropertyValue("display");
+
+        if (styleValue == "block") {
+          if (e.target.dataset.id && e.target.innerHTML == "+") {
+            e.target.innerHTML = "&#10004;";
+            data = {
+              id: Number(e.target.dataset.movieid),
+              category: e.target.dataset.moviecategory,
+              action: "add",
+            };
+          } else {
+            e.target.innerHTML = "+";
+            data = {
+              id: Number(e.target.dataset.movieid),
+              category: e.target.dataset.moviecategory,
+              action: "remove",
+            };
+          }
+          fetch("/watchlist", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+          });
+        }
+      });
+    });
+
+    setInterval(() => {
+      if (message) {
+        message.classList.add("fade-out");
+      }
+    }, 3000);
+
+    const hoverSwiperButtons = function (item, buttons, action, value) {
+      item.forEach((item) => {
+        item.addEventListener(action, function (e) {
+          buttons.forEach((btn) => {
+            if (e.target.dataset.id == btn.dataset.id) {
+              btn.style.opacity = value;
+            }
+          });
+        });
+      });
+    };
+
+    hoverSwiperButtons(item, swiperButtons, "mouseenter", 1);
+    hoverSwiperButtons(item, swiperButtons, "mouseleave", 0);
+
+    nav.addEventListener("mouseenter", function () {
+      navText.forEach((text) => {
+        text.style.marginLeft = "0px";
+        text.classList.add("nav-fadeIn");
+        text.classList.remove("nav-fadeOut");
+        nav.style.backgroundImage =
+          "linear-gradient(to right, #000,#000000e8, #f5f5f500)";
+      });
+    });
+
+    nav.addEventListener("mouseleave", function () {
+      navText.forEach((text) => {
+        text.classList.add("nav-fadeOut");
+        text.classList.remove("nav-fadeIn");
+        text.style.marginLeft = "-9999px";
+        nav.style.backgroundImage = "none";
+      });
+    });
+
+    searchBar.addEventListener("click", function () {
+      searchContainer.style.display = "block";
+      container.style.opacity = "20%";
+    });
+
+    searchClose.addEventListener("click", function () {
+      searchContainer.style.display = "none";
+      container.style.opacity = 1;
+    });
+
+    videoPosterImg.forEach((poster) => {
+      poster.addEventListener("click", function (e) {
+        video.forEach((video) => {
+          if (e.target.dataset.id == video.dataset.id) {
+            video.style.display = "block";
+          } else {
+            video.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    var swiper = new Swiper(".swiper", {
+      slidesPerView: 7,
+      navigation: {
+        nextEl: ".swiper-button-next",
+        prevEl: ".swiper-button-prev",
+      },
+    });
+  </script>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotstar Clone</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="/static/images/fav-icon.webp"
+      sizes="16x16"
+    />
+    <link rel="stylesheet" href="/static/css/login.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700;900&family=Rubik:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      {%with messages=get_flashed_messages()%} {%if messages%} {%for message in
+      messages%}
+      <p class="message">{{message}}</p>
+      {%endfor%} {%endif%} {%endwith%}
+      <img
+        class="logo"
+        src="https://img.hotstar.com/image/upload/v1656431456/web-images/logo-d-plus.svg"
+        alt=""
+      />
+      <div class="right-container">
+        <form method="post" class="right-form" action="{{url_for('login')}}">
+          {{form.csrf_token}} <br />
+          {{form.mobile_no(placeholder="Enter your Mobile No")}}<br />
+          {{form.password(placeholder="Enter your password")}}<br />
+          {{form.submit(class="continue")}}
+        </form>
+        <div class="flex">
+          <hr />
+          <p style="display: inline">or</p>
+          <hr />
+        </div>
+        <a class="new-account" href="{{url_for('subscribe')}}"
+          >Create new account</a
+        >
+      </div>
+    </div>
+  </body>
+  <script>
+    const message = document.querySelector(".message");
+
+    setInterval(() => {
+      if (message) {
+        message.classList.add("fade-out");
+      }
+    }, 3000);
+  </script>
+</html>

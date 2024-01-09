@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotstar Clone</title>
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="/static/images/fav-icon.webp"
+      sizes="16x16"
+    />
+    <link rel="stylesheet" href="/static/css/subscribe.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700;900&family=Rubik:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <img
+      class="logo"
+      src="https://img.hotstar.com/image/upload/v1656431456/web-images/logo-d-plus.svg"
+      alt=""
+    />
+    {%with messages=get_flashed_messages()%} {%if messages%} {%for message in
+    messages%}
+    <p class="message">{{message}}</p>
+    {%endfor%} {%endif%} {%endwith%}
+    <div class="container">
+      <div class="left-container">
+        <div class="flex">
+          <div class="availables">
+            <p>All content</p>
+            <p>Watch on TV or Laptopt</p>
+            <p>Ads free movies and shows</p>
+            <p>No of devices that can be logged in</p>
+            <p>Max video uqality</p>
+            <p>Max audio uqality</p>
+          </div>
+          <div class="super">
+            <p class="head">Super</p>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="16"
+              width="14"
+              viewBox="0 0 448 512"
+            >
+              <path
+                d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"
+              />
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="16"
+              width="14"
+              viewBox="0 0 448 512"
+            >
+              <path
+                d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"
+              />
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="16"
+              width="12"
+              viewBox="0 0 384 512"
+            >
+              <path
+                d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"
+              />
+            </svg>
+            <p>2</p>
+            <p>Full HD 1080p</p>
+            <p>Dolby Atmos</p>
+          </div>
+          <div class="premium">
+            <p class="head">Premium</p>
+
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="16"
+              width="14"
+              viewBox="0 0 448 512"
+            >
+              <path
+                d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"
+              />
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="16"
+              width="14"
+              viewBox="0 0 448 512"
+            >
+              <path
+                d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"
+              />
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              height="16"
+              width="12"
+              viewBox="0 0 384 512"
+            >
+              <path
+                d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"
+              />
+            </svg>
+            <p>4</p>
+            <p>4K 2160p</p>
+            <p>Dolby Atmos</p>
+          </div>
+        </div>
+        <div class="prices">
+          <div data-id="1" class="price-box">
+            <p class="price-head">Super</p>
+            <p class="price">&#8377;899<span>/Year</span></p>
+          </div>
+          <div data-id="2" class="price-box">
+            <p class="price-head">Premium</p>
+            <p class="price">&#8377;1499<span>/Year</span></p>
+          </div>
+          <div data-id="3" class="price-box">
+            <p class="price-head">Premium</p>
+            <p class="price">&#8377;299<span>/Month</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="right-container">
+        <form
+          method="post"
+          class="right-form"
+          action="{{url_for('subscribe')}}"
+        >
+          {{form.csrf_token}} <br /><br />
+          {{form.user_name(placeholder="Enter your name")}}<br /><br />
+          {{form.mobile_no(placeholder="Enter your Mobile No")}}<br /><br />
+          {{form.language}}<br /><br />
+          {{form.password(placeholder="Create new password")}}<br /><br />
+          {{form.confirm_password(placeholder="Confirm Password")}}<br /><br />
+          {{form.submit(class="continue")}}
+        </form>
+      </div>
+    </div>
+  </body>
+  <script>
+    const message = document.querySelector(".message");
+    const prices = document.querySelector(".prices");
+    const priceBox = document.querySelectorAll(".price-box");
+
+    setInterval(() => {
+      if (message) {
+        message.classList.add("fade-out");
+      }
+    }, 3000);
+
+    prices.addEventListener("click", function (e) {
+      Target = e.target.closest(".price-box");
+      priceBox.forEach((box) => {
+        if (Target.dataset.id === box.dataset.id) {
+          box.style.borderColor = "#fff";
+        } else {
+          box.style.borderColor = "#ffffff2f";
+        }
+      });
+    });
+  </script>
+</html>

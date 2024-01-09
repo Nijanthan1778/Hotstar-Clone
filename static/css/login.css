@@ -1,0 +1,129 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*:focus {
+  outline: none;
+}
+:root {
+  --swiper-navigation-size: 20px !important;
+  --swiper-theme-color: #f2f2f2 !important;
+  width: 100%;
+  height: 100vh;
+}
+
+html {
+  margin: 0;
+  min-width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+  position: relative;
+  font-family: "Roboto", sans-serif;
+  background-color: #0f1014;
+  color: #fff;
+}
+
+.container {
+  width: 400px;
+  height: 500px;
+  margin: 50px auto;
+  padding: 10px 10px;
+  text-align: center;
+  border-radius: 10px;
+  border: 2px solid #ffffff96;
+}
+
+input {
+  width: 310px;
+  border: 2px solid #ffffff96;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 10px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 15px;
+  background: inherit;
+  margin-bottom: 20px;
+}
+
+::placeholder {
+  color: #ffffff96;
+}
+
+.continue {
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  background-image: linear-gradient(to right, #095ae5, #0d3d90, #052150);
+  border: none;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.continue:hover {
+  opacity: 70%;
+}
+
+.new-account {
+  text-decoration: none;
+  color: #ffffffd1;
+  display: inline-block;
+  margin-top: 66px;
+  transition: all 0.2s;
+}
+
+.new-account:hover {
+  opacity: 70%;
+}
+
+.message {
+  position: absolute;
+  left: 44.3%;
+  top: 20px;
+  padding: 4px 14px;
+  background-color: rgb(150 15 15);
+  border-radius: 5px;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.fade-out {
+  opacity: 0;
+  animation-name: fadeOut;
+  animation-duration: 1s;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff96;
+  margin-top: 50px;
+  gap: 10px;
+}
+.flex p {
+  display: inline;
+}
+
+.flex hr {
+  width: 135px;
+  border: 0.5px solid #ffffff96;
+}
