@@ -300,7 +300,8 @@ nav {
   position: relative;
 }
 .item a img {
-  max-width: 90%;
+  width: 180px;
+  height:248px;
   margin-right: 4px;
   border-radius: 4px;
   z-index: -10;
