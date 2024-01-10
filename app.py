@@ -134,7 +134,7 @@ def home():
     params = {
     'api_key': api_key,
     'region': 'IN',  
-    'with_original_language': 'ta',  
+    'with_original_language': main_language  
      }
     url_popular_tvshows=f'https://api.themoviedb.org/3/discover/tv'
     res_popular_tvshows=requests.get(url_popular_tvshows,params=params)
@@ -466,12 +466,12 @@ def subscribe():
         language=form.language.data
         print(language)
         password=form.password.data
-        new_user=Register(user_name,mobile_no,"Tamil")   
+        new_user=Register(user_name,mobile_no,language)   
         new_user.password=password
         col=db["users"]
         col.insert_one(new_user.__dict__)
 
-        user_to_login=col.find_one({"username":user_name,"mobile_no":mobile_no,"language":"Tamil"})
+        user_to_login=col.find_one({"username":user_name,"mobile_no":mobile_no,"language":language})
         new_user_login=Login(user_to_login)
         login_user(new_user_login)
 
