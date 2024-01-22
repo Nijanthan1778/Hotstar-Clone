@@ -16,7 +16,7 @@ login_manager=LoginManager()
 login_manager.init_app(app)
 bcrypt=Bcrypt(app)
 
-api_key='5d371ca58392c076e2612fe7409cac65'
+api_key='************************'
 
 username=0
 movielist=0
@@ -25,9 +25,9 @@ main_language="ta"
 movies_dict={}
 tvshows_dict={}
 
-uri = "mongodb+srv://nijanthanvp:1778n2001@cluster0.m1v7uio.mongodb.net/?retryWrites=true&w=majority"
-client = MongoClient(uri, server_api=ServerApi('1'))
-# client=pymongo.MongoClient("mongodb://localhost:27017")
+#uri = "mongodb+srv://*****************@cluster0.m1v7uio.mongodb.net/?retryWrites=tre&w=majority"
+#client = MongoClient(uri, server_api=ServerApi('1'))
+client=pymongo.MongoClient("mongodb://localhost:27017")
 db=client["hotstar_clone"]
 
 
